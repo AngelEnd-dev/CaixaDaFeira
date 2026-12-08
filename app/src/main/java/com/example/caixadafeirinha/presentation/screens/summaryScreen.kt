@@ -15,7 +15,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.EmojiEvents
 import androidx.compose.material.icons.filled.Flag
-import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.ShoppingBag
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -53,7 +52,6 @@ import com.example.caixadafeirinha.presentation.util.label
 import com.example.caixadafeirinha.presentation.util.toBrl
 import com.example.caixadafeirinha.presentation.util.toBrlOrHidden
 import com.example.caixadafeirinha.ui.theme.LocalPrivacyMode
-import androidx.compose.material.icons.filled.Tune
 import com.example.caixadafeirinha.ui.theme.CaixaTheme
 import com.example.caixadafeirinha.ui.theme.Gold
 import com.example.caixadafeirinha.ui.theme.Green
@@ -75,15 +73,6 @@ fun SummaryScreen(
             // 🔧 TROQUE AQUI: ícone da sacola à esquerda do título
             leadingIcon = {
                 Icon(Icons.Default.ShoppingBag, null, tint = MaterialTheme.colorScheme.primary)
-            },
-            actions = {
-                IconButton(onClick = onOpenSettings) {
-                    Icon(Icons.Default.Settings, "Configurações do app")
-                }
-                IconButton(onClick = onOpenGoal) {
-                    // 🔧 TROQUE AQUI: ícone da engrenagem
-                    Icon(Icons.Default.Tune, "Configurar meta")
-                }
             }
         )
 
