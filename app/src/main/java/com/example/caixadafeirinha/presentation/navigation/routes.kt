@@ -1,5 +1,7 @@
 package com.example.caixadafeirinha.presentation.navigation
 
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -42,6 +44,9 @@ import com.example.caixadafeirinha.presentation.util.sharePdf
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 /* Cola entre ViewModel e Screen: as Screens continuam "burras" (e com preview). */
 
 @Composable
@@ -246,13 +251,35 @@ fun SettingsRoute(
     viewModel: SettingsViewModel = hiltViewModel()
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
-    val actions = remember(viewModel, onBack) {
+    val backup by viewModel.backup.collectAsStateWithLifecycle()
+
+    // o Android abre a tela de "salvar como" / "escolher arquivo" (Drive, Downloads, WhatsApp...)
+    val exportLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.CreateDocument("application/zip")
+    ) { uri -> uri?.let(viewModel::onExport) }
+    val importLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.OpenDocument()
+    ) { uri -> uri?.let(viewModel::onImport) }
+
+    val actions = remember(viewModel, onBack, exportLauncher, importLauncher) {
         SettingsActions(
             onBack = onBack,
             onThemeMode = viewModel::onThemeMode,
             onFontScale = viewModel::onFontScale,
-            onPrivacyMode = viewModel::onPrivacyMode
+            onPrivacyMode = viewModel::onPrivacyMode,
+            onExportClick = {
+                val stamp = SimpleDateFormat("yyyy-MM-dd_HHmm", Locale.US).format(Date())
+                exportLauncher.launch("caixa-feirinha-backup_$stamp.zip")
+            },
+            onImportClick = {
+                importLauncher.launch(
+                    arrayOf("application/zip", "application/x-zip-compressed", "application/octet-stream")
+                )
+            },
+            onRestartNow = viewModel::onRestartNow,
+            onCancelRestore = viewModel::onCancelRestore,
+            onDismissBackupMessage = viewModel::onDismissBackupMessage
         )
     }
-    SettingsScreen(settings = state, actions = actions, modifier = modifier)
+    SettingsScreen(settings = state, actions = actions, modifier = modifier, backup = backup)
 }

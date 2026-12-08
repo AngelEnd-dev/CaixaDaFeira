@@ -5,6 +5,7 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.preferencesDataStore
 import androidx.room.Room
+import com.example.caixadafeirinha.data.backup.BackupManager
 import com.example.caixadafeirinha.data.local.ALL_MIGRATIONS
 import com.example.caixadafeirinha.data.local.AppDatabse
 import com.example.caixadafeirinha.data.local.DB_NAME
@@ -39,6 +40,8 @@ private  val Context.settingsDataStore by preferencesDataStore(name =
 object DataModule{
     @Provides @Singleton
     fun provideDatabase( @ApplicationContext ctx: Context): AppDatabse {
+        // se o usuário importou um backup, troca o banco e as fotos antes de abrir
+        BackupManager.applyPendingRestore(ctx)
         // cópia de segurança do banco antes de qualquer migration
         DatabaseSafetyBackup.backupBeforeMigration(ctx, DB_NAME, DB_VERSION)
         return Room.databaseBuilder(ctx, AppDatabse::class.java, DB_NAME)

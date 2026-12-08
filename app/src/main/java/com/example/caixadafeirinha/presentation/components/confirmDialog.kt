@@ -43,6 +43,8 @@ import androidx.compose.ui.window.Dialog
 import com.example.caixadafeirinha.R
 import com.example.caixadafeirinha.ui.theme.CaixaTheme
 import com.example.caixadafeirinha.ui.theme.Red
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.ui.text.style.TextOverflow
 
 private val PurpleLight = Color(0xFFA66BFF)
 private val PurpleDark = Color(0xFF7B3FE4)
@@ -190,19 +192,23 @@ private fun PillButton(
     val shape = RoundedCornerShape(50)
     Box(
         modifier = modifier
-            .height(48.dp)
+            .heightIn(min = 48.dp)
             .clip(shape)
             .then(if (brush != null) Modifier.background(brush) else Modifier)
             .then(if (border != null) Modifier.border(border, shape) else Modifier)
-            .clickable(onClick = onClick),
+            .clickable(onClick = onClick)
+            .padding(horizontal = 12.dp, vertical = 8.dp),
         contentAlignment = Alignment.Center
     ) {
         Text(
             text = text,
             color = textColor,
             fontSize = 16.sp,
+            lineHeight = 19.sp,
             fontWeight = FontWeight.Bold,
-            maxLines = 1
+            textAlign = TextAlign.Center,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis
         )
     }
 }
