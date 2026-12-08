@@ -25,5 +25,10 @@ data class SaleEntity(
     val quantity: Int,
     val unitPriceCents: Long,
     val paymentMethod: PaymentMethod,
-    val createdAt: Long
+    val createdAt: Long,
+    // --- v2 ---
+    /** Desconto total (em centavos) dado nesta linha da venda. Total = unitPrice * quantity - discount. */
+    val discountCents: Long = 0,
+    /** Agrupa as linhas de uma mesma venda (carrinho). Nulo nas vendas antigas. */
+    val cartId: String? = null
 )

@@ -131,7 +131,7 @@ fun SellScreen(
                 Text(
                     "Últimas vendas",
                     style = MaterialTheme.typography.titleMedium,
-                    color = Color.White,
+                    color = MaterialTheme.colorScheme.onBackground,
                     modifier = Modifier.padding(top = 8.dp)
                 )
             }
@@ -228,7 +228,6 @@ private fun ProductSellCard(product: Product, onSell: () -> Unit) {
                     disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             ) {
-                // Ícone: edite em AppIcons.kt (AddIcon)
                 AddIcon()
             }
         }
@@ -321,9 +320,6 @@ private fun PriceDialog(
     )
 }
 
-/* ---------------------------------------------------------------
- *  MOCKS E PREVIEWS
- * --------------------------------------------------------------- */
 private val mockProducts = listOf(
     Product(id = 1, feiraId = 1, name = "Kit botton + chaveiro phone", category = "Kits", princeCents = 800L, stock = 5),
     Product(id = 2, feiraId = 1, name = "Chaveiro capivara", category = "Chaveiros", princeCents = 800L, stock = 12),

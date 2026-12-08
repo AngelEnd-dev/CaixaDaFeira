@@ -1,5 +1,6 @@
 package com.example.caixadafeirinha.domain.model
 
+import com.example.caixadafeirinha.domain.enumClass.FeiraStatus
 import com.example.caixadafeirinha.domain.enumClass.GoalMode
 
 data class Feira(
@@ -9,5 +10,10 @@ data class Feira(
     val goalName: String = "",
     val goalCents: Long = 0,
     val goalMode: GoalMode = GoalMode.PROFIT,
-    val createdAt: Long = System.currentTimeMillis()
-)
+    val createdAt: Long = System.currentTimeMillis(),
+    val location: String = "",
+    val status: FeiraStatus = FeiraStatus.ACTIVE,
+    val closedAt: Long? = null
+) {
+    val isClosed get() = status == FeiraStatus.CLOSED
+}

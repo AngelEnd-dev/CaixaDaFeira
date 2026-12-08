@@ -49,6 +49,8 @@ import com.example.caixadafeirinha.presentation.components.TrophyIcon
 import com.example.caixadafeirinha.presentation.state.ReportUiState
 import com.example.caixadafeirinha.presentation.util.label
 import com.example.caixadafeirinha.presentation.util.toBrl
+import com.example.caixadafeirinha.presentation.util.toBrlOrHidden
+import com.example.caixadafeirinha.ui.theme.LocalPrivacyMode
 import com.example.caixadafeirinha.ui.theme.CaixaTheme
 import com.example.caixadafeirinha.ui.theme.Green
 import com.example.caixadafeirinha.ui.theme.PurpleBg
@@ -124,7 +126,7 @@ private fun ReportContent(
                 ReportRow(
                     icon = { RevenueIcon() },
                     label = "Faturamento total",
-                    value = summary.revenueCents.toBrl()
+                    value = summary.revenueCents.toBrlOrHidden()
                 )
                 ReportRow(
                     icon = { LayersIcon() },
@@ -134,13 +136,13 @@ private fun ReportContent(
                 ReportRow(
                     icon = { TrophyIcon() },
                     label = "Lucro final",
-                    value = summary.profitCents.toBrl(),
+                    value = summary.profitCents.toBrlOrHidden(),
                     valueColor = if (summary.profitCents >= 0) Green else Red
                 )
                 ReportRow(
                     icon = { FlagIcon() },
                     label = "Meta de ${summary.goalCents.toBrl()}",
-                    value = if (reached) "Atingida ✓" else "Falta ${summary.remaininToGoalCents.toBrl()}",
+                    value = if (reached) "Atingida ✓" else "Falta ${summary.remaininToGoalCents.toBrlOrHidden()}",
                     valueColor = if (reached) Green else MaterialTheme.colorScheme.onSurface
                 )
             }
@@ -160,14 +162,14 @@ private fun ReportContent(
                 ReportRow(
                     icon = { RevenueIcon() },
                     label = "Ticket médio",
-                    value = summary.averageTicketCents.toBrl()
+                    value = summary.averageTicketCents.toBrlOrHidden()
                 )
             }
             if (extras.salesCount > 0) {
                 SectionCard {
                     Text("Mais vendidos", style = MaterialTheme.typography.titleMedium)
                     extras.topSellers.forEachIndexed { i, p ->
-                        LabeledRow("${i + 1}º ${p.name}", "${p.quantity} un · ${p.revenueCents.toBrl()}")
+                        LabeledRow("${i + 1}º ${p.name}", "${p.quantity} un · ${p.revenueCents.toBrlOrHidden()}")
                     }
                 }
 
@@ -178,7 +180,7 @@ private fun ReportContent(
                             icon = { TrophyIcon() },
                             label = "Mais lucrativo",
                             title = p.name,
-                            detail = "Lucro de ${(p.profitCents ?: 0L).toBrl()}"
+                            detail = "Lucro de ${(p.profitCents ?: 0L).toBrlOrHidden()}"
                         )
                     }
                     extras.mostLeftover?.let { l ->
@@ -209,11 +211,11 @@ private fun ReportContent(
                 SectionCard {
                     Text("Números da feira", style = MaterialTheme.typography.titleMedium)
                     LabeledRow("Vendas realizadas", extras.salesCount.toString())
-                    LabeledRow("Maior venda", extras.biggestSaleCents.toBrl())
+                    LabeledRow("Maior venda", extras.biggestSaleCents.toBrlOrHidden())
                     if (summary.revenueCents > 0) {
                         LabeledRow(
                             "Margem de lucro",
-                            "${summary.profitCents * 100 / summary.revenueCents}%"
+                            if (LocalPrivacyMode.current) "••%" else "${summary.profitCents * 100 / summary.revenueCents}%"
                         )
                     }
                     LabeledRow("Capital parado no estoque (custo)", extras.stockCostCents.toBrl())
@@ -223,7 +225,7 @@ private fun ReportContent(
             SectionCard {
                 Text("Vendas por pagamento", style = MaterialTheme.typography.titleMedium)
                 PaymentMethod.entries.forEach {
-                    LabeledRow(it.label(), (summary.revenueByPayment[it] ?: 0L).toBrl())
+                    LabeledRow(it.label(), (summary.revenueByPayment[it] ?: 0L).toBrlOrHidden())
                 }
             }
         }
@@ -374,4 +376,3 @@ private fun ReportEmptyPreview() = PreviewReport(null)
 @Preview(showBackground = true, heightDp = 1000, name = "Relatório fonte grande", fontScale = 1.5f)
 @Composable
 private fun ReportLargeFontPreview() = PreviewReport(mockReport)
-

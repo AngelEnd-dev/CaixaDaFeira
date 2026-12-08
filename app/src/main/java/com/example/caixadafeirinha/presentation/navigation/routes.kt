@@ -16,6 +16,7 @@ import com.example.caixadafeirinha.presentation.navigation.viewModels.ProductFor
 import com.example.caixadafeirinha.presentation.navigation.viewModels.ProductsViewModel
 import com.example.caixadafeirinha.presentation.navigation.viewModels.ReportViewModel
 import com.example.caixadafeirinha.presentation.navigation.viewModels.SellViewModel
+import com.example.caixadafeirinha.presentation.navigation.viewModels.SettingsViewModel
 import com.example.caixadafeirinha.presentation.navigation.viewModels.SummaryViewModel
 import com.example.caixadafeirinha.presentation.navigation.viewModels.WelcomeViewModel
 import com.example.caixadafeirinha.presentation.screens.ExpensesScreen
@@ -27,6 +28,8 @@ import com.example.caixadafeirinha.presentation.screens.ProductFormScreen
 import com.example.caixadafeirinha.presentation.screens.ProductScreen
 import com.example.caixadafeirinha.presentation.screens.ReportScreen
 import com.example.caixadafeirinha.presentation.screens.SellScreen
+import com.example.caixadafeirinha.presentation.screens.SettingsActions
+import com.example.caixadafeirinha.presentation.screens.SettingsScreen
 import com.example.caixadafeirinha.presentation.screens.SummaryScreen
 import com.example.caixadafeirinha.presentation.screens.WelcomeScreen
 import com.example.caixadafeirinha.presentation.state.StockFilter
@@ -58,6 +61,7 @@ fun SummaryRoute(
     onOpenFeiras: () -> Unit,
     onOpenGoal: () -> Unit,
     onOpenReport: () -> Unit,
+    onOpenSettings: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: SummaryViewModel = hiltViewModel()
 ) {
@@ -67,6 +71,7 @@ fun SummaryRoute(
         onOpenFeiras = onOpenFeiras,
         onOpenGoal = onOpenGoal,
         onOpenReport = onOpenReport,
+        onOpenSettings = onOpenSettings,
         modifier = modifier
     )
 }
@@ -232,4 +237,22 @@ fun ReportRoute(
         },
         modifier = modifier
     )
+}
+
+@Composable
+fun SettingsRoute(
+    onBack: () -> Unit,
+    modifier: Modifier = Modifier,
+    viewModel: SettingsViewModel = hiltViewModel()
+) {
+    val state by viewModel.state.collectAsStateWithLifecycle()
+    val actions = remember(viewModel, onBack) {
+        SettingsActions(
+            onBack = onBack,
+            onThemeMode = viewModel::onThemeMode,
+            onFontScale = viewModel::onFontScale,
+            onPrivacyMode = viewModel::onPrivacyMode
+        )
+    }
+    SettingsScreen(settings = state, actions = actions, modifier = modifier)
 }

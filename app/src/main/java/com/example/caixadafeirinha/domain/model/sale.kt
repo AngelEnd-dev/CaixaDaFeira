@@ -10,7 +10,10 @@ data class Sale(
     val quantity: Int,
     val unitPriceCents: Long,
     val paymentMethod: PaymentMethod,
-    val createdAt: Long = System.currentTimeMillis()
+    val createdAt: Long = System.currentTimeMillis(),
+    val discountCents: Long = 0,
+    val cartId: String? = null
 ){
-    val totalCents get() = unitPriceCents * quantity
+    /** Valor realmente cobrado nesta linha (já com o desconto). */
+    val totalCents get() = unitPriceCents * quantity - discountCents
 }

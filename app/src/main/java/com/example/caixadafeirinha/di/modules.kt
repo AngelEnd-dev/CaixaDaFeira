@@ -5,7 +5,11 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.preferencesDataStore
 import androidx.room.Room
+import com.example.caixadafeirinha.data.local.ALL_MIGRATIONS
 import com.example.caixadafeirinha.data.local.AppDatabse
+import com.example.caixadafeirinha.data.local.DB_NAME
+import com.example.caixadafeirinha.data.local.DB_VERSION
+import com.example.caixadafeirinha.data.local.DatabaseSafetyBackup
 import com.example.caixadafeirinha.data.repository.ExpenseRepositoryImpl
 import com.example.caixadafeirinha.data.repository.FeiraRepositoryImpl
 import com.example.caixadafeirinha.data.repository.ProducRepositoryImpl
@@ -34,9 +38,13 @@ private  val Context.settingsDataStore by preferencesDataStore(name =
 @InstallIn(SingletonComponent::class)
 object DataModule{
     @Provides @Singleton
-    fun provideDatabase( @ApplicationContext ctx: Context): AppDatabse =
-        Room.databaseBuilder(ctx, AppDatabse::class.java,
-            "caixa_feirinha.db").build()
+    fun provideDatabase( @ApplicationContext ctx: Context): AppDatabse {
+        // cópia de segurança do banco antes de qualquer migration
+        DatabaseSafetyBackup.backupBeforeMigration(ctx, DB_NAME, DB_VERSION)
+        return Room.databaseBuilder(ctx, AppDatabse::class.java, DB_NAME)
+            .addMigrations(*ALL_MIGRATIONS)
+            .build()
+    }
 
     @Provides @Singleton
     fun provideDataStore(@ApplicationContext ctx: Context):

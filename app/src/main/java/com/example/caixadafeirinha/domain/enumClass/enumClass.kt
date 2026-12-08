@@ -14,3 +14,23 @@ enum class ExpenseCategory{
     ORGANIZATION,
     OTHER
 }
+enum class FeiraStatus {
+    ACTIVE,
+    CLOSED
+}
+enum class OrderOrigin {
+    BAZAAR,
+    SCHOOL,
+    FAMILY,
+    OTHER
+}
+enum class OrderStatus {
+    PENDING,
+    SOLD,
+    CANCELED
+}
+enum class ThemeMode {
+    DARK,
+    LIGHT,
+    SUN
+}

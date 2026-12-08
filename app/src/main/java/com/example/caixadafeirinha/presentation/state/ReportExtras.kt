@@ -40,7 +40,7 @@ fun buildReportExtras(sales: List<Sale>, products: List<Product>): ReportExtras 
             quantity = list.sumOf { it.quantity },
             revenueCents = list.sumOf { it.totalCents },
             profitCents = if (withCost.isEmpty()) null
-            else withCost.sumOf { (it.unitPriceCents - costOf(it)) * it.quantity }
+            else withCost.sumOf { it.totalCents - costOf(it) * it.quantity }
         )
     }
 

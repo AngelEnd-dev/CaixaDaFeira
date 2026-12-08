@@ -17,7 +17,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Brush
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavType
@@ -30,8 +29,7 @@ import com.example.caixadafeirinha.presentation.navigation.WelcomeRoute
 import com.example.caixadafeirinha.presentation.navigation.viewModels.AppViewModel
 import com.example.caixadafeirinha.presentation.navigation.viewModels.WelcomeViewModel
 import com.example.caixadafeirinha.presentation.screens.WelcomeScreen
-import com.example.caixadafeirinha.ui.theme.PurpleBg
-import com.example.caixadafeirinha.ui.theme.PurpleBgTop
+import com.example.caixadafeirinha.ui.theme.appBackgroundBrush
 import kotlinx.coroutines.delay
 
 object Destinations {
@@ -43,6 +41,7 @@ object Destinations {
     const val FEIRAS = "feiras"
     const val GOAL = "goal"
     const val REPORT = "report"
+    const val SETTINGS = "settings"
     const val PRODUCT_FORM = "product_form?productId={productId}"
 
     fun productForm(productId: Long = 0L) = "product_form?productId=$productId"
@@ -81,9 +80,7 @@ private fun AppNavHost(isFirstTime: Boolean) {
     NavHost(
         navController = nav,
         startDestination = Destinations.WELCOME,
-        modifier = Modifier.background(
-            Brush.verticalGradient(listOf(PurpleBgTop, PurpleBg))
-        ),
+        modifier = Modifier.background(appBackgroundBrush()),
         enterTransition = {
             fadeIn(tween(210, delayMillis = 90)) +
                     scaleIn(tween(210, delayMillis = 90), initialScale = 0.96f)
@@ -113,6 +110,7 @@ private fun AppNavHost(isFirstTime: Boolean) {
                     onOpenFeiras = { nav.navigate(Destinations.FEIRAS) },
                     onOpenGoal = { nav.navigate(Destinations.GOAL) },
                     onOpenReport = { nav.navigate(Destinations.REPORT) },
+                    onOpenSettings = { nav.navigate(Destinations.SETTINGS) },
                     modifier = modifier
                 )
             }
@@ -146,6 +144,10 @@ private fun AppNavHost(isFirstTime: Boolean) {
 
         composable(Destinations.GOAL) {
             GradientBackground { modifier -> GoalSettingsRoute(onBack = back, modifier = modifier) }
+        }
+
+        composable(Destinations.SETTINGS) {
+            GradientBackground { modifier -> SettingsRoute(onBack = back, modifier = modifier) }
         }
 
         composable(Destinations.REPORT) {
@@ -182,7 +184,7 @@ private fun GradientBackground(content: @Composable (Modifier) -> Unit) {
     Box(
         Modifier
             .fillMaxSize()
-            .background(Brush.verticalGradient(listOf(PurpleBgTop, PurpleBg)))
+            .background(appBackgroundBrush())
     ) {
         content(Modifier.navigationBarsPadding())
     }

@@ -60,14 +60,10 @@ import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import com.example.caixadafeirinha.ui.theme.CaixaTheme
 import com.example.caixadafeirinha.ui.theme.Green
-import com.example.caixadafeirinha.ui.theme.PurpleAccent
-import com.example.caixadafeirinha.ui.theme.PurpleBg
-import com.example.caixadafeirinha.ui.theme.PurpleBgTop
+import com.example.caixadafeirinha.ui.theme.appBackgroundBrush
 import java.io.File
 
-/* ---------------------------------------------------------------
- *  TOP BAR
- * --------------------------------------------------------------- */
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CaixaTopBar(
@@ -103,18 +99,12 @@ fun CaixaTopBar(
     )
 }
 
-/* ---------------------------------------------------------------
- *  SCAFFOLD COM MENU DE BAIXO
- * --------------------------------------------------------------- */
+
 data class BottomNavItem(
     val label: String,
     val icon: @Composable () -> Unit
 )
 
-/**
- * 🔧 TROQUE AQUI: substitua cada Icon por
- *    Icon(painterResource(R.drawable.ic_resumo), null)
- */
 @Composable
 fun defaultBottomItems(): List<BottomNavItem> = listOf(
     BottomNavItem("Resumo") { Icon(Icons.Default.Home, null) },
@@ -140,9 +130,9 @@ fun CaixaBottomBar(
                 icon = item.icon,
                 label = { Text(item.label, style = MaterialTheme.typography.labelSmall) },
                 colors = NavigationBarItemDefaults.colors(
-                    selectedIconColor = Color.White,
-                    selectedTextColor = Color.White,
-                    indicatorColor = PurpleAccent.copy(alpha = 0.35f),
+                    selectedIconColor = MaterialTheme.colorScheme.onSurface,
+                    selectedTextColor = MaterialTheme.colorScheme.onSurface,
+                    indicatorColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.35f),
                     unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
                     unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -161,7 +151,7 @@ fun CaixaScaffold(
     Box(
         Modifier
             .fillMaxSize()
-            .background(Brush.verticalGradient(listOf(PurpleBgTop, PurpleBg)))
+            .background(appBackgroundBrush())
     ) {
         Scaffold(
             containerColor = Color.Transparent,
@@ -171,9 +161,6 @@ fun CaixaScaffold(
     }
 }
 
-/* ---------------------------------------------------------------
- *  COMPONENTES
- * --------------------------------------------------------------- */
 @Composable
 fun ProductThumb(
     model: String?,
@@ -328,8 +315,8 @@ fun <T> ChipRow(
                 label = { Text(label(option)) },
                 shape = RoundedCornerShape(50),
                 colors = FilterChipDefaults.filterChipColors(
-                    selectedContainerColor = PurpleAccent,
-                    selectedLabelColor = Color.White,
+                    selectedContainerColor = MaterialTheme.colorScheme.primary,
+                    selectedLabelColor = MaterialTheme.colorScheme.onPrimary,
                     containerColor = MaterialTheme.colorScheme.surface,
                     labelColor = MaterialTheme.colorScheme.onSurface
                 )
@@ -382,9 +369,6 @@ fun EmptyState(text: String) {
     }
 }
 
-/* ---------------------------------------------------------------
- *  PREVIEW DO CATÁLOGO
- * --------------------------------------------------------------- */
 @Preview(showBackground = true, heightDp = 900)
 @Composable
 private fun ComponentsCatalogPreview() {

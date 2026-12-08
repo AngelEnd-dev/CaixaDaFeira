@@ -51,6 +51,9 @@ import com.example.caixadafeirinha.presentation.components.StatCard
 import com.example.caixadafeirinha.presentation.state.SummaryUiState
 import com.example.caixadafeirinha.presentation.util.label
 import com.example.caixadafeirinha.presentation.util.toBrl
+import com.example.caixadafeirinha.presentation.util.toBrlOrHidden
+import com.example.caixadafeirinha.ui.theme.LocalPrivacyMode
+import androidx.compose.material.icons.filled.Tune
 import com.example.caixadafeirinha.ui.theme.CaixaTheme
 import com.example.caixadafeirinha.ui.theme.Gold
 import com.example.caixadafeirinha.ui.theme.Green
@@ -62,7 +65,8 @@ fun SummaryScreen(
     onOpenFeiras: () -> Unit,
     onOpenGoal: () -> Unit,
     onOpenReport: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onOpenSettings: () -> Unit = {}
 ) {
     val s = state.summary
     Column(modifier.fillMaxSize()) {
@@ -73,9 +77,12 @@ fun SummaryScreen(
                 Icon(Icons.Default.ShoppingBag, null, tint = MaterialTheme.colorScheme.primary)
             },
             actions = {
+                IconButton(onClick = onOpenSettings) {
+                    Icon(Icons.Default.Settings, "Configurações do app")
+                }
                 IconButton(onClick = onOpenGoal) {
                     // 🔧 TROQUE AQUI: ícone da engrenagem
-                    Icon(Icons.Default.Settings, "Configurar meta")
+                    Icon(Icons.Default.Tune, "Configurar meta")
                 }
             }
         )
@@ -97,7 +104,7 @@ fun SummaryScreen(
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     StatCard(
                         label = "Faturamento",
-                        value = s.revenueCents.toBrl(),
+                        value = s.revenueCents.toBrlOrHidden(),
                         modifier = Modifier.weight(1f),
                         // Ícone: edite em AppIcons.kt (RevenueIcon)
                         icon = { RevenueIcon() }
@@ -115,7 +122,7 @@ fun SummaryScreen(
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     StatCard(
                         label = "Lucro",
-                        value = s.profitCents.toBrl(),
+                        value = s.profitCents.toBrlOrHidden(),
                         modifier = Modifier.weight(1f),
                         valueColor = if (s.profitCents >= 0) Green else Red,
                         // 🔧 TROQUE AQUI: ícone de troféu
@@ -123,7 +130,7 @@ fun SummaryScreen(
                     )
                     StatCard(
                         label = "Para empatar",
-                        value = s.remainingToBreakEvenCents.toBrl(),
+                        value = s.remainingToBreakEvenCents.toBrlOrHidden(),
                         modifier = Modifier.weight(1f),
                         icon = { Icon(Icons.Default.Flag, null, tint = MaterialTheme.colorScheme.primary) }
                     )
@@ -136,7 +143,7 @@ fun SummaryScreen(
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
                         MiniStat("Itens vendidos", s.itemsSold.toString())
                         MiniStat("Em estoque", s.itemsInSTock.toString())
-                        MiniStat("Ticket médio", s.averageTicketCents.toBrl())
+                        MiniStat("Ticket médio", s.averageTicketCents.toBrlOrHidden())
                     }
                     LabeledRow("Potencial do estoque", s.stockPotentialCents.toBrl())
                 }
@@ -146,7 +153,7 @@ fun SummaryScreen(
                 SectionCard {
                     Text("Vendas por pagamento", style = MaterialTheme.typography.titleMedium)
                     PaymentMethod.entries.forEach {
-                        LabeledRow(it.label(), (s.revenueByPayment[it] ?: 0L).toBrl())
+                        LabeledRow(it.label(), (s.revenueByPayment[it] ?: 0L).toBrlOrHidden())
                     }
                 }
             }
@@ -236,7 +243,7 @@ private fun GoalCard(goalName: String, s: FeiraSummary) {
                 trackColor = MaterialTheme.colorScheme.surfaceVariant
             )
             Text(
-                "${s.goalValueCents.toBrl()} ($percent%)",
+                "${s.goalValueCents.toBrlOrHidden()} (${if (LocalPrivacyMode.current) "••" else percent.toString()}%)",
                 style = MaterialTheme.typography.bodyMedium,
                 fontWeight = FontWeight.Bold
             )
@@ -248,7 +255,7 @@ private fun GoalCard(goalName: String, s: FeiraSummary) {
             )
             Text(
                 if (reached) "Meta batida! 🎉"
-                else "Faltam ${s.remaininToGoalCents.toBrl()} para a meta",
+                else "Faltam ${s.remaininToGoalCents.toBrlOrHidden()} para a meta",
                 style = MaterialTheme.typography.bodyMedium,
                 fontWeight = FontWeight.SemiBold
             )

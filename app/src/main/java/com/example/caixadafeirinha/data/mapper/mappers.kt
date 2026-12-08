@@ -13,23 +13,29 @@ import com.example.caixadafeirinha.domain.model.Sale
 
 //entity -> domain
 fun FeiraEntity.toDomain() = Feira(
-    id,
-    name,
-    eventDate,
-    goalName,
-    goalCents,
-    goalMode,
-    createdAt
+    id = id,
+    name = name,
+    eventDate = eventDate,
+    goalName = goalName,
+    goalCents = goalCents,
+    goalMode = goalMode,
+    createdAt = createdAt,
+    location = location,
+    status = status,
+    closedAt = closedAt
 )
 //normal -> entity
 fun Feira.toEntity() = FeiraEntity(
-    id,
-    name,
-    eventDate,
-    goalName,
-    goalCents,
-    goalMode,
-    createdAt
+    id = id,
+    name = name,
+    eventDate = eventDate,
+    goalName = goalName,
+    goalCents = goalCents,
+    goalMode = goalMode,
+    createdAt = createdAt,
+    location = location,
+    status = status,
+    closedAt = closedAt
 )
 //PRODUTO
 fun ProductEntity.toDomain() =
@@ -58,14 +64,16 @@ fun Product.toEntity() =
     )
 fun SaleEntity.toDomain() =
     Sale(
-        id,
-        feiraId,
-        productId,
-        productName,
-        quantity,
-        unitPriceCents,
-        paymentMethod,
-        createdAt
+        id = id,
+        feiraId = feiraId,
+        productId = productId,
+        productName = productName,
+        quantity = quantity,
+        unitPriceCents = unitPriceCents,
+        paymentMethod = paymentMethod,
+        createdAt = createdAt,
+        discountCents = discountCents,
+        cartId = cartId
     )
 fun ExpenseEntity.toDomain() = Expense(
     id,
